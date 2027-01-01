@@ -4,6 +4,7 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 >
     <ModID>stationeers-auto-eat-mod</ModID>
+    <WorkshopHandle>3868031954</WorkshopHandle>
     <Name>AutoEatMod</Name>
     <Author>aproposmath</Author>
     <Version>0.1.0</Version>
