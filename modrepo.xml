@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModRepo
+  >
+  <ModVersion
+      ModID="stationeers-auto-eat-mod"
+      Version="0.1.0"
+      Name="AutoEatMod"
+      Author="aproposmath"
+      Url="https://github.com/aproposmath/StationeersAutoEat/releases/download/v0.1.0/AutoEatMod-v0.1.0.zip"
+      Digest="sha256:7a457e252539aae52eea23ace5455fa734da1dc0d14ad5fffebc132ad0acb354"
+  />
+</ModRepo
+>
