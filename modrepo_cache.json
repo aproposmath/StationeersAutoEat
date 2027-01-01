@@ -1,4 +1,19 @@
 {
+    "sha256:31dba58b0d71b3708fc1247754b6d9ceff1b3c96a0a6a2ba8e8c3b5147f55089": {
+        "author": "aproposmath",
+        "branch": [
+            "main"
+        ],
+        "depends_on": [],
+        "digest": "sha256:31dba58b0d71b3708fc1247754b6d9ceff1b3c96a0a6a2ba8e8c3b5147f55089",
+        "id": "stationeers-auto-eat-mod",
+        "name": "AutoEatMod",
+        "tag": [
+            "Mod"
+        ],
+        "url": "https://github.com/aproposmath/StationeersAutoEat/releases/download/main/AutoEatMod-main.zip",
+        "version": "0.1.0.1-dev"
+    },
     "sha256:7a457e252539aae52eea23ace5455fa734da1dc0d14ad5fffebc132ad0acb354": {
         "author": "aproposmath",
         "branch": [],
