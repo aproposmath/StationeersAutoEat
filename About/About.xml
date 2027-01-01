@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ModMetadata
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+>
+    <ModID>stationeers-auto-eat-mod</ModID>
+    <Name>AutoEatMod</Name>
+    <Author>aproposmath</Author>
+    <Version>0.1.0</Version>
+    <ModSide>Client</ModSide>
+    <!-- Steam description using steam styling tags for Steam workshop page -->
+    <Description>[h1]AutoEatMod[/h1]
+        Automatically eats and drinks from the backpack you are wearing when nutrition or hydration runs low.
+
+        Uses the normal backpack slots and adds no items, slots or save data, so it can be removed from an existing save at any time.
+        Raw food, plants and pills are never consumed. Helmet rules of the difficulty setting still apply.
+        Client only mod, no server installation required in multiplayer.
+
+        Installation: Subscribe the workshop item and make sure that BepInEx and StationeersLaunchpad are installed.
+        See: https://github.com/StationeersLaunchPad/StationeersLaunchPad
+    </Description>
+    <!-- The whole contents of ChangeLog should be changed for each publication for Steam workshop page -->
+    <ChangeLog>
+        [h3]Version 0.1.0:[/h3]
+        [list]
+        [*]Initial release
+        [/list]
+    </ChangeLog>
+    <!-- StationeersMods and BepInEx tags for Steam workshop page will be automatically added by the framework when publishing -->
+    <Tags>
+        <Tag>Mod</Tag>
+    </Tags>
+    <!-- Automatic downloads of dependencies -->
+    <Dependencies />
+    <!-- Automatic reordering of the mods list -->
+    <LoadBefore />
+    <LoadAfter />
+</ModMetadata>
