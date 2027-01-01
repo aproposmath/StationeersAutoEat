@@ -111,3 +111,23 @@ public static class Patch_InventoryManager_ManagerUpdate
         }
     }
 }
+
+[HarmonyPatch(typeof(Human))]
+public static class Patch_Human_ClosedHelmet
+{
+    // Remote servers do their own check, overriding it on the client would only send rejected requests
+    private static bool IgnoreHelmet(Human human) =>
+        AutoEatModPlugin.IgnoreClosedHelmet.Value
+        && GameManager.RunSimulation
+        && human == InventoryManager.ParentHuman;
+
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(Human.CanEat))]
+    public static void CanEat(Human __instance, ref bool __result) =>
+        __result = __result || IgnoreHelmet(__instance);
+
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(Human.CanDrink))]
+    public static void CanDrink(Human __instance, ref bool __result) =>
+        __result = __result || IgnoreHelmet(__instance);
+}

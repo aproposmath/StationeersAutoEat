@@ -4,7 +4,7 @@ Automatically eats and drinks from the backpack you are wearing when nutrition o
 
 - Uses the normal backpack slots. No new items, slots or save data, the mod can be removed from an existing save at any time.
 - Raw food, plants and pills are never consumed.
-- Respects the difficulty setting for eating/drinking with a closed helmet.
+- Respects the difficulty setting for eating/drinking with a closed helmet (can be disabled, see below).
 - Client only, no server installation required in multiplayer. It sends the same request as eating by hand, including the usual eating time.
 
 ## Configuration
@@ -13,6 +13,7 @@ Use the StationeersLaunchPad config tool or edit `BepInEx/config/stationeers-aut
 
 - `EatBelow`: eat when nutrition drops below this percentage (default 50, 0 = never). The game warns below 30%.
 - `DrinkBelow`: drink when hydration drops below this percentage (default 50, 0 = never). The game warns below 40%.
+- `IgnoreClosedHelmet`: allow eating and drinking with a closed helmet like in easy difficulty, also by hand (default false). Only works in single player or as host, other servers do their own check.
 
 ## Build
 
