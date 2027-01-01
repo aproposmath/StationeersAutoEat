@@ -16,7 +16,6 @@ public sealed class AutoEatModPlugin : BaseUnityPlugin
 
     public static ConfigEntry<int> EatBelow;
     public static ConfigEntry<int> DrinkBelow;
-    public static ConfigEntry<bool> IgnoreClosedHelmet;
 
     private Harmony _harmony;
 
@@ -41,12 +40,6 @@ public sealed class AutoEatModPlugin : BaseUnityPlugin
                 "DrinkBelow",
                 50,
                 new ConfigDescription("Drink when hydration drops below this percentage, the game warns below 40% (0 = never)", range)
-            );
-            IgnoreClosedHelmet = Config.Bind(
-                "General",
-                "IgnoreClosedHelmet",
-                false,
-                "Allow eating and drinking with a closed helmet like in easy difficulty, only works in single player or as host"
             );
 
             _harmony = new Harmony(PluginGuid);

@@ -14,8 +14,8 @@
         Automatically eats and drinks from the backpack you are wearing when nutrition or hydration runs low.
 
         Uses the normal backpack slots and adds no items, slots or save data, so it can be removed from an existing save at any time.
-        Raw food, plants and pills are never consumed. Helmet rules of the difficulty setting still apply.
-        Client only mod, no server installation required in multiplayer.
+        Raw food, plants and pills are never consumed. Works with a closed helmet in single player and as host.
+        No server installation required in multiplayer. Install it on the server as well to eat and drink with a closed helmet regardless of the difficulty setting.
 
         Installation: Subscribe the workshop item and make sure that BepInEx and StationeersLaunchpad are installed.
         See: https://github.com/StationeersLaunchPad/StationeersLaunchPad

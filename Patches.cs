@@ -1,11 +1,11 @@
 using Assets.Scripts;
+using Assets.Scripts.GridSystem;
 using Assets.Scripts.Inventory;
 using Assets.Scripts.Networking;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Clothing;
 using Assets.Scripts.Objects.Entities;
 using Assets.Scripts.Objects.Items;
-using Assets.Scripts.GridSystem;
 using Cysharp.Threading.Tasks;
 using HarmonyLib;
 using UnityEngine;
@@ -16,23 +16,24 @@ namespace AutoEatMod;
 public static class Patch_InventoryManager_ManagerUpdate
 {
     private const float CheckInterval = 2f;
+    private const float RejectedInterval = 10f;
 
-    private static float _nextCheck;
+    private static float _nextEat;
+    private static float _nextDrink;
     private static bool _isConsuming;
 
     [HarmonyPostfix]
     public static void Postfix()
     {
-        if (_isConsuming || Time.time < _nextCheck)
+        if (_isConsuming || GameManager.GameState != GameState.Running)
             return;
-        _nextCheck = Time.time + CheckInterval;
 
         var human = InventoryManager.ParentHuman;
-        if (GameManager.GameState != GameState.Running || !human)
+        if (!human)
             return;
 
-        var hungry = IsHungry(human);
-        var thirsty = IsThirsty(human);
+        var hungry = Time.time >= _nextEat && IsHungry(human);
+        var thirsty = Time.time >= _nextDrink && IsThirsty(human);
         if (!hungry && !thirsty)
             return;
 
@@ -45,11 +46,15 @@ public static class Patch_InventoryManager_ManagerUpdate
             if (!slot.Contains<Item>(out var item))
                 continue;
 
-            var isFood = hungry && item is INutrition food && food.GetFoodQuality() > FoodQuality.Raw;
-            var isDrink = thirsty && item is IHydration drink && drink.HydrateAmount(human) > 0f;
-            if (isFood || isDrink)
+            if (hungry && item is INutrition food && food.GetFoodQuality() > FoodQuality.Raw)
             {
-                Consume(human, backpack, slot, item).Forget();
+                Consume(human, backpack, slot, item, true, food.EatTime(food.EatAmount(human))).Forget();
+                return;
+            }
+
+            if (thirsty && item is IHydration drink && drink.HydrateAmount(human) > 0f)
+            {
+                Consume(human, backpack, slot, item, false, drink.HydrateTime(drink.HydrateAmount(human))).Forget();
                 return;
             }
         }
@@ -67,28 +72,25 @@ public static class Patch_InventoryManager_ManagerUpdate
         human.State == EntityState.Alive && !human.IsArtificial;
 
     private static bool IsHungry(Human human) =>
-        CanConsume(human)
-        && human.NutritionRatio * 100f < AutoEatModPlugin.EatBelow.Value
-        && human.CanEat();
+        CanConsume(human) && human.NutritionRatio * 100f < AutoEatModPlugin.EatBelow.Value;
 
     private static bool IsThirsty(Human human) =>
-        CanConsume(human)
-        && human.HydrationRatio * 100f < AutoEatModPlugin.DrinkBelow.Value
-        && human.CanDrink();
+        CanConsume(human) && human.HydrationRatio * 100f < AutoEatModPlugin.DrinkBelow.Value;
 
-    private static async UniTaskVoid Consume(Human human, DynamicThing backpack, Slot slot, Item item)
+    private static async UniTaskVoid Consume(
+        Human human, DynamicThing backpack, Slot slot, Item item, bool isFood, float duration)
     {
         _isConsuming = true;
+        var interval = CheckInterval;
         try
         {
-            var action = item.OnUseSecondary();
-            if (action == null)
-                return;
-            await UniTask.Delay((int)(action.Duration * 1000f));
+            await UniTask.Delay((int)(duration * 1000f));
 
-            var canConsume = human && item && (item is INutrition ? IsHungry(human) : IsThirsty(human));
-            if (!canConsume || GetBackpack(human) != backpack || slot.Get() != item)
+            if (!human || !item || !(isFood ? IsHungry(human) : IsThirsty(human))
+                || GetBackpack(human) != backpack || slot.Get() != item)
                 return;
+
+            var before = isFood ? human.Nutrition : human.Hydration;
 
             // Same request as a right click, but with the backpack instead of the player as parent
             if (GameManager.RunSimulation)
@@ -102,32 +104,39 @@ public static class Patch_InventoryManager_ManagerUpdate
                         CompletedRation = 1f,
                     }
                 );
-            human.PlayNetworkSound(action.ActionCompleteSoundHash);
+
+            // Servers without this mod ignore the request if the helmet is closed (depending on difficulty)
+            for (var i = 0; i < 30 && human; i++)
+            {
+                if ((isFood ? human.Nutrition : human.Hydration) > before)
+                {
+                    human.PlayNetworkSound(isFood ? Item.EatingFinishedHash : Item.DrinkingFinishedHash);
+                    return;
+                }
+                await UniTask.Delay(100);
+            }
+            interval = RejectedInterval;
         }
         finally
         {
             _isConsuming = false;
-            _nextCheck = Time.time + CheckInterval;
+            if (isFood)
+                _nextEat = Time.time + interval;
+            else
+                _nextDrink = Time.time + interval;
         }
     }
 }
 
+// Like easy difficulty, applies to all players if installed on the server
 [HarmonyPatch(typeof(Human))]
 public static class Patch_Human_ClosedHelmet
 {
-    // Remote servers do their own check, overriding it on the client would only send rejected requests
-    private static bool IgnoreHelmet(Human human) =>
-        AutoEatModPlugin.IgnoreClosedHelmet.Value
-        && GameManager.RunSimulation
-        && human == InventoryManager.ParentHuman;
-
     [HarmonyPostfix]
     [HarmonyPatch(nameof(Human.CanEat))]
-    public static void CanEat(Human __instance, ref bool __result) =>
-        __result = __result || IgnoreHelmet(__instance);
+    public static void CanEat(ref bool __result) => __result |= GameManager.RunSimulation;
 
     [HarmonyPostfix]
     [HarmonyPatch(nameof(Human.CanDrink))]
-    public static void CanDrink(Human __instance, ref bool __result) =>
-        __result = __result || IgnoreHelmet(__instance);
+    public static void CanDrink(ref bool __result) => __result |= GameManager.RunSimulation;
 }
