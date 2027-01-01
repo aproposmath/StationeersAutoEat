@@ -6,22 +6,22 @@
       Version="0.1.1"
       Name="AutoEatMod"
       Author="aproposmath"
-      Url="https://github.com/aproposmath/StationeersAutoEat/releases/download/v0.1.1/AutoEatMod-v0.1.1.zip"
-      Digest="sha256:c1e00403b489d96a2e5bf0c6cd80c785f364b448d8ac1acda0e6366cc5d59bb2"
-  />
-  <ModVersion
-      ModID="stationeers-auto-eat-mod"
-      Version="0.1.0.1-dev"
-      Name="AutoEatMod"
-      Author="aproposmath"
       Url="https://github.com/aproposmath/StationeersAutoEat/releases/download/main/AutoEatMod-main.zip"
-      Digest="sha256:31dba58b0d71b3708fc1247754b6d9ceff1b3c96a0a6a2ba8e8c3b5147f55089"
+      Digest="sha256:de0ecd939b225a44c250db0a7e3cba0c7fa366af01ccff389e5f20b68dfb3b1c"
     >
     <Branch
         Value="main"
     />
   </ModVersion
   >
+  <ModVersion
+      ModID="stationeers-auto-eat-mod"
+      Version="0.1.1"
+      Name="AutoEatMod"
+      Author="aproposmath"
+      Url="https://github.com/aproposmath/StationeersAutoEat/releases/download/v0.1.1/AutoEatMod-v0.1.1.zip"
+      Digest="sha256:c1e00403b489d96a2e5bf0c6cd80c785f364b448d8ac1acda0e6366cc5d59bb2"
+  />
   <ModVersion
       ModID="stationeers-auto-eat-mod"
       Version="0.1.0"
